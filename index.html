@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#0B1F4D; --blue:#1E3A8A; --sky:#93C5FD;
-    --cream:#F5EFE0; --paper:#FBF8F1; --ink:#14213D; --muted:#5B6478; --line:#E4DCC8;
+    --navy:#1A1617; --blue:#5E7A4E; --sky:#B9D29C;
+    --cream:#F0F7D6; --paper:#F7F9F1; --ink:#1A1C17; --muted:#5D6356; --line:#DFE5D3; --forest:radial-gradient(900px 420px at 85% -10%, rgba(185,210,156,.38), transparent 60%), linear-gradient(120deg,#141112,#26281F 55%,#3F5236);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -20,7 +20,7 @@
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
   .mono{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
 
-  nav{position:sticky;top:0;z-index:10;background:rgba(251,248,241,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{position:sticky;top:0;z-index:10;background:rgba(247,249,241,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
   .logo{font-family:Fraunces,serif;font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--navy)}
   .logo span{color:var(--blue)}
@@ -28,19 +28,19 @@
   nav ul a{text-decoration:none;font-size:.92rem;color:var(--muted);transition:color .2s}
   nav ul a:hover{color:var(--navy)}
 
-  header.hero{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+  header.hero{background:var(--forest);color:var(--cream);position:relative;overflow:hidden}
   .hero .wrap{padding:120px 24px 110px;position:relative;z-index:1}
   .hero .mono{color:var(--sky)}
   .hero h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;margin:18px 0 22px;max-width:14ch}
   .hero h1 em{font-style:normal;color:var(--sky)}
-  .hero p{max-width:56ch;font-size:1.1rem;color:#D9D3C4}
+  .hero p{max-width:56ch;font-size:1.1rem;color:#CBD5BC}
   .cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
   .btn{display:inline-block;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .2s,background .2s}
   .btn:hover{transform:translateY(-2px)}
   .btn.primary{background:var(--cream);color:var(--navy)}
-  .btn.ghost{border:1px solid rgba(245,239,224,.35);color:var(--cream)}
-  .arch{position:absolute;right:-80px;bottom:-140px;width:520px;height:520px;border:60px solid rgba(147,197,253,.08);border-bottom:none;border-radius:260px 260px 0 0}
-  .arch.two{right:40px;bottom:-200px;width:300px;height:300px;border-width:40px;border-color:rgba(245,239,224,.06)}
+  .btn.ghost{border:1px solid rgba(240,247,214,.35);color:var(--cream)}
+  .arch{position:absolute;right:-80px;bottom:-140px;width:520px;height:520px;border:60px solid rgba(185,210,156,.10);border-bottom:none;border-radius:260px 260px 0 0}
+  .arch.two{right:40px;bottom:-200px;width:300px;height:300px;border-width:40px;border-color:rgba(240,247,214,.07)}
 
   section{padding:96px 0;border-bottom:1px solid var(--line)}
   .head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:44px;flex-wrap:wrap}
@@ -48,7 +48,7 @@
   .head .mono{color:var(--blue)}
 
   .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
-  .about-grid p{font-size:1.08rem;margin-bottom:16px;color:#2B3550}
+  .about-grid p{font-size:1.08rem;margin-bottom:16px;color:#2B2F27}
   .facts{display:grid;gap:14px;align-content:start}
   .fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
   .fact b{display:block;font-family:Fraunces,serif;font-size:1.6rem;color:var(--navy)}
@@ -57,16 +57,16 @@
   .projects{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
   .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;grid-column:span 2}
   .card.wide{grid-column:span 3}
-  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(11,31,77,.45);border-color:var(--blue)}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(20,17,18,.45);border-color:var(--blue)}
   .card .emoji{font-size:1.7rem}
   .card h3{font-family:Fraunces,serif;font-size:1.35rem;color:var(--navy);margin:14px 0 8px}
   .card p{color:var(--muted);font-size:.95rem;flex:1}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
   .tags span{font-family:"JetBrains Mono",monospace;font-size:.7rem;background:var(--cream);color:var(--navy);padding:4px 9px;border-radius:6px}
-  .card.feature{background:var(--navy);border-color:var(--navy)}
+  .card.feature{background:var(--forest);border-color:#26281F}
   .card.feature h3,.card.feature .emoji{color:var(--cream)}
-  .card.feature p{color:#C9C3B4}
-  .card.feature .tags span{background:rgba(147,197,253,.15);color:var(--sky)}
+  .card.feature p{color:#C3CDB5}
+  .card.feature .tags span{background:rgba(185,210,156,.15);color:var(--sky)}
 
   .timeline{display:grid;gap:0}
   .item{display:grid;grid-template-columns:180px 1fr;gap:32px;padding:26px 0;border-top:1px solid var(--line)}
@@ -74,18 +74,18 @@
   .item .when{color:var(--muted)}
   .item h3{font-size:1.12rem;color:var(--navy)}
   .item h3 small{font-weight:500;color:var(--blue)}
-  .item p{color:#3A4560;margin-top:6px}
+  .item p{color:#3B4035;margin-top:6px}
 
   .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .skill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
   .skill h4{color:var(--blue);margin-bottom:10px}
-  .skill li{list-style:none;color:#3A4560;font-size:.95rem;padding:3px 0}
+  .skill li{list-style:none;color:#3B4035;font-size:.95rem;padding:3px 0}
 
-  .contact{background:var(--navy);color:var(--cream);border:none;text-align:center}
+  .contact{background:var(--forest);color:var(--cream);border:none;text-align:center}
   .contact h2{color:var(--cream);margin:14px auto 18px;max-width:18ch}
-  .contact p{color:#D9D3C4;max-width:50ch;margin:0 auto}
+  .contact p{color:#CBD5BC;max-width:50ch;margin:0 auto}
   .contact .cta{justify-content:center}
-  footer{background:var(--navy);color:#8C93A6;text-align:center;padding:26px 0 34px;font-size:.85rem;border-top:1px solid rgba(245,239,224,.08)}
+  footer{background:var(--navy);color:#8E9583;text-align:center;padding:26px 0 34px;font-size:.85rem;border-top:1px solid rgba(240,247,214,.08)}
 
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
@@ -208,6 +208,7 @@
     <div class="head reveal"><h2>Experience</h2><span class="mono">03</span></div>
     <div class="timeline">
       <div class="item reveal"><div class="when mono">2026 – now</div><div><h3>Founder <small>· Arcform Studio</small></h3><p>Designing and building websites for clients, from e-commerce to portfolios.</p></div></div>
+      <div class="item reveal"><div class="when mono">Dec 2025 – 2026</div><div><h3>Frontend Team Lead &amp; Contributor <small>· Gradicent</small></h3><p>Joined as a frontend developer and led the team within a month; moved a production dashboard app from vanilla JavaScript to React + TypeScript.</p></div></div>
       <div class="item reveal"><div class="when mono">150 hours</div><div><h3>Backend Training <small>· Hebron Electricity Company</small></h3><p>Backend-focused training; built the smart parking garage system.</p></div></div>
       <div class="item reveal"><div class="when mono">Sep – Oct 2025</div><div><h3>Intern <small>· Trusted System for Computer &amp; IT</small></h3><p>Data entry and dataset preparation for ML pipelines.</p></div></div>
       <div class="item reveal"><div class="when mono">IEEE</div><div><h3>IEEE Palestine Section <small>· Member</small></h3><p>Backend development training (C#), IEEEXtreme 19.0, Hebron AI Hackathon.</p></div></div>
