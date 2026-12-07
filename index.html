@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omar Almuhtaseb · Frontend Engineer</title>
+<meta name="description" content="Omar Almuhtaseb, frontend engineer and CS student in Hebron. React, TypeScript, Node and real client work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F4D; --blue:#1E3A8A; --sky:#93C5FD;
+    --cream:#F5EFE0; --paper:#FBF8F1; --ink:#14213D; --muted:#5B6478; --line:#E4DCC8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,248,241,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:Fraunces,serif;font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--navy)}
+  .logo span{color:var(--blue)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav ul a{text-decoration:none;font-size:.92rem;color:var(--muted);transition:color .2s}
+  nav ul a:hover{color:var(--navy)}
+
+  header.hero{background:var(--navy);color:var(--cream);position:relative;overflow:hidden}
+  .hero .wrap{padding:120px 24px 110px;position:relative;z-index:1}
+  .hero .mono{color:var(--sky)}
+  .hero h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;margin:18px 0 22px;max-width:14ch}
+  .hero h1 em{font-style:normal;color:var(--sky)}
+  .hero p{max-width:56ch;font-size:1.1rem;color:#D9D3C4}
+  .cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--cream);color:var(--navy)}
+  .btn.ghost{border:1px solid rgba(245,239,224,.35);color:var(--cream)}
+  .arch{position:absolute;right:-80px;bottom:-140px;width:520px;height:520px;border:60px solid rgba(147,197,253,.08);border-bottom:none;border-radius:260px 260px 0 0}
+  .arch.two{right:40px;bottom:-200px;width:300px;height:300px;border-width:40px;border-color:rgba(245,239,224,.06)}
+
+  section{padding:96px 0;border-bottom:1px solid var(--line)}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:44px;flex-wrap:wrap}
+  h2{font-family:Fraunces,serif;font-size:clamp(1.9rem,3.5vw,2.6rem);color:var(--navy);line-height:1.15}
+  .head .mono{color:var(--blue)}
+
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+  .about-grid p{font-size:1.08rem;margin-bottom:16px;color:#2B3550}
+  .facts{display:grid;gap:14px;align-content:start}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .fact b{display:block;font-family:Fraunces,serif;font-size:1.6rem;color:var(--navy)}
+  .fact span{color:var(--muted);font-size:.92rem}
+
+  .projects{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;text-decoration:none;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;grid-column:span 2}
+  .card.wide{grid-column:span 3}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(11,31,77,.45);border-color:var(--blue)}
+  .card .emoji{font-size:1.7rem}
+  .card h3{font-family:Fraunces,serif;font-size:1.35rem;color:var(--navy);margin:14px 0 8px}
+  .card p{color:var(--muted);font-size:.95rem;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+  .tags span{font-family:"JetBrains Mono",monospace;font-size:.7rem;background:var(--cream);color:var(--navy);padding:4px 9px;border-radius:6px}
+  .card.feature{background:var(--navy);border-color:var(--navy)}
+  .card.feature h3,.card.feature .emoji{color:var(--cream)}
+  .card.feature p{color:#C9C3B4}
+  .card.feature .tags span{background:rgba(147,197,253,.15);color:var(--sky)}
+
+  .timeline{display:grid;gap:0}
+  .item{display:grid;grid-template-columns:180px 1fr;gap:32px;padding:26px 0;border-top:1px solid var(--line)}
+  .item:first-child{border-top:none}
+  .item .when{color:var(--muted)}
+  .item h3{font-size:1.12rem;color:var(--navy)}
+  .item h3 small{font-weight:500;color:var(--blue)}
+  .item p{color:#3A4560;margin-top:6px}
+
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .skill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .skill h4{color:var(--blue);margin-bottom:10px}
+  .skill li{list-style:none;color:#3A4560;font-size:.95rem;padding:3px 0}
+
+  .contact{background:var(--navy);color:var(--cream);border:none;text-align:center}
+  .contact h2{color:var(--cream);margin:14px auto 18px;max-width:18ch}
+  .contact p{color:#D9D3C4;max-width:50ch;margin:0 auto}
+  .contact .cta{justify-content:center}
+  footer{background:var(--navy);color:#8C93A6;text-align:center;padding:26px 0 34px;font-size:.85rem;border-top:1px solid rgba(245,239,224,.08)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+  @media (max-width:880px){
+    nav ul{display:none}
+    .about-grid{grid-template-columns:1fr}
+    .projects{grid-template-columns:1fr}
+    .card,.card.wide{grid-column:auto}
+    .item{grid-template-columns:1fr;gap:6px}
+    .skills{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Omar<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="arch"></div><div class="arch two"></div>
+  <div class="wrap">
+    <div class="mono">Frontend engineer · Hebron, Palestine</div>
+    <h1>I build web apps people <em>actually use.</em></h1>
+    <p>I'm Omar, a Computer Science student at PPU and the founder of Arcform Studio. I build full-stack apps with React, TypeScript and Node, and ship websites and online stores for real clients.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn ghost" href="https://github.com/TIMI3oomer">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap">
+    <div class="head reveal"><h2>About</h2><span class="mono">01</span></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I like turning messy real-world problems into clean, fast interfaces: an office garage that needs fair parking, a clothing brand that needs an Arabic-first store, a shop owner who needs to know which courier still owes them money.</p>
+        <p>Day to day I work in React, TypeScript and Tailwind on the frontend, and Node/Express, MongoDB, Supabase or ASP.NET Core on the backend. I care about security basics, readable code and interfaces that feel good on a phone.</p>
+        <p>Outside coursework I compete with IEEE and build small tools for problems I run into.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><b>2028</b><span>B.Sc. Computer Science, PPU</span></div>
+        <div class="fact"><b>Arcform Studio</b><span>Founder: websites and online stores for clients</span></div>
+        <div class="fact"><b>IEEEXtreme 19.0</b><span>Competitive programming, IEEE Palestine</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head reveal"><h2>Selected work</h2><span class="mono">02</span></div>
+    <div class="projects">
+      <a class="card feature wide reveal" href="https://github.com/TIMI3oomer/smart-parking">
+        <div class="emoji">🅿️</div>
+        <h3>Smart Parking</h3>
+        <p>Office garage system with a live floor plan, check-in only from the office network, admin assignments, and hardened auth (rate limits, lockout, CSP).</p>
+        <div class="tags"><span>React 19</span><span>Express 5</span><span>MongoDB</span><span>JWT</span><span>Render</span></div>
+      </a>
+      <a class="card feature wide reveal" href="https://github.com/TIMI3oomer/enzo-store">
+        <div class="emoji">🛍️</div>
+        <h3>ENZO Store</h3>
+        <p>A real client's e-commerce store. Arabic-first with true RTL, cart, wishlist, accounts, atomic server-side checkout and a full admin panel.</p>
+        <div class="tags"><span>React</span><span>Tailwind</span><span>Express</span><span>Supabase</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/TIMI3oomer/wasel">
+        <div class="emoji">📦</div>
+        <h3>Wasel</h3>
+        <p>Arabic-first order manager for Instagram and WhatsApp shops: one-tap WhatsApp confirmations, courier cash tracking, risky-customer flags.</p>
+        <div class="tags"><span>JavaScript</span><span>RTL</span><span>Product</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/TIMI3oomer/Gradicent-frontend-react-main">
+        <div class="emoji">📒</div>
+        <h3>Binder · Gradicent</h3>
+        <p><b>Frontend Team Lead &amp; contributor.</b> Production business and medical dashboards, migrated from vanilla JavaScript to React + TypeScript.</p>
+        <div class="tags"><span>React</span><span>TypeScript</span><span>TanStack Query</span><span>Team lead</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/TIMI3oomer/MyFirstApi">
+        <div class="emoji">🏢</div>
+        <h3>MyFirstApi</h3>
+        <p>Departments and employees REST API with EF Core migrations, DTOs and Swagger.</p>
+        <div class="tags"><span>C#</span><span>ASP.NET Core</span><span>SQL Server</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/TIMI3oomer/simple-api">
+        <div class="emoji">📚</div>
+        <h3>Simple API</h3>
+        <p>Users and books API with Mongoose relations and a React client.</p>
+        <div class="tags"><span>Node</span><span>Express</span><span>React</span></div>
+      </a>
+      <a class="card reveal" href="https://timi3oomer.github.io/abelton-frontend-project/">
+        <div class="emoji">🎛️</div>
+        <h3>Ableton clone</h3>
+        <p>A complex marketing homepage rebuilt by hand in HTML, CSS and JS.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+      </a>
+      <a class="card reveal" href="https://timi3oomer.github.io/Bonsai-Project/">
+        <div class="emoji">🌱</div>
+        <h3>Bonsai pricing</h3>
+        <p>Pricing page clone with plan cards and a working monthly/yearly toggle.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="head reveal"><h2>Experience</h2><span class="mono">03</span></div>
+    <div class="timeline">
+      <div class="item reveal"><div class="when mono">2026 – now</div><div><h3>Founder <small>· Arcform Studio</small></h3><p>Designing and building websites for clients, from e-commerce to portfolios.</p></div></div>
+      <div class="item reveal"><div class="when mono">150 hours</div><div><h3>Backend Training <small>· Hebron Electricity Company</small></h3><p>Backend-focused training; built the smart parking garage system.</p></div></div>
+      <div class="item reveal"><div class="when mono">Sep – Oct 2025</div><div><h3>Intern <small>· Trusted System for Computer &amp; IT</small></h3><p>Data entry and dataset preparation for ML pipelines.</p></div></div>
+      <div class="item reveal"><div class="when mono">IEEE</div><div><h3>IEEE Palestine Section <small>· Member</small></h3><p>Backend development training (C#), IEEEXtreme 19.0, Hebron AI Hackathon.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="head reveal"><h2>Toolbox</h2><span class="mono">04</span></div>
+    <div class="skills">
+      <div class="skill reveal"><h4>Frontend</h4><ul><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li></ul></div>
+      <div class="skill reveal"><h4>Backend</h4><ul><li>Node / Express</li><li>ASP.NET Core (C#)</li><li>MongoDB</li><li>Supabase / Postgres</li></ul></div>
+      <div class="skill reveal"><h4>Languages</h4><ul><li>JavaScript</li><li>C++</li><li>Python</li><li>C#</li></ul></div>
+      <div class="skill reveal"><h4>Tools</h4><ul><li>Git &amp; GitHub</li><li>Docker</li><li>Vercel / Render</li><li>Postman</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="mono" style="color:var(--sky)">05 · Contact</div>
+    <h2>Have a project or a role in mind?</h2>
+    <p>I'm open to internships, freelance web projects and interesting collaborations.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:oalmuhtaeb945@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://github.com/TIMI3oomer">GitHub ↗</a>
+      <a class="btn ghost" href="https://instagram.com/arcformweb">Arcform Studio ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="y"></span> Omar Almuhtaseb · Built by hand, hosted on GitHub Pages</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
